@@ -1,13 +1,13 @@
 <script setup>
-import {onMounted, onUnmounted, ref, useTemplateRef} from "vue";
+import {onMounted, useTemplateRef} from "vue";
 import {Ball} from "@/helpers/Ball.js";
 
 let canvasRef = useTemplateRef('canvasRef')
 let ctx;
 let canvasWidth;
 let canvasHeight;
-let canvasOffsetX = null;
-let canvasOffsetY = null;
+let canvasOffsetX = -Infinity;
+let canvasOffsetY = -Infinity;
 const getOffsets = (ev) => {
   canvasOffsetX = ev.offsetX;
   canvasOffsetY = ev.offsetY;
@@ -17,9 +17,11 @@ const resetOffsets = () => {
   canvasOffsetY = -Infinity;
 }
 onMounted(() => {
-  canvasRef.value.addEventListener('mousemove', getOffsets)
-  canvasRef.value.addEventListener('mouseout', resetOffsets)
   ctx = canvasRef.value.getContext('2d');
+  startBalls();
+  window.addEventListener('resize', resize)
+})
+const startBalls = () => {
   let bounding = canvasRef.value.getBoundingClientRect();
   canvasRef.value.width = bounding.width;
   canvasRef.value.height = bounding.height;
@@ -27,13 +29,14 @@ onMounted(() => {
   canvasHeight = bounding.height;
   createBalls();
   tick();
-})
-onUnmounted(() => {
-  canvasRef.value.removeEventListener('mouseout', resetOffsets)
-  canvasRef.value.removeEventListener('mousemove', getOffsets);
-})
+}
+const resize = (ev) => {
+  cancelAnimationFrame(requestAnimationId);
+  startBalls();
+}
 let balls = [];
 const ballsCount = 800;
+let requestAnimationId;
 
 const tick = () => {
   ctx.clearRect(0, 0, canvasWidth, canvasHeight)
@@ -43,14 +46,13 @@ const tick = () => {
     ball.y = ball.y + ball.yVelocity;
     ball.checkHit(canvasWidth, canvasHeight);
     ball.getDistanceFromPoint(canvasOffsetX, canvasOffsetY);
-    ctx.beginPath();
 
+    ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.size, 0, Math.PI * 2)
     ctx.fillStyle = ball.color;
     ctx.fill();
-    ctx.closePath();
   }
-  requestAnimationFrame(tick);
+  requestAnimationId = requestAnimationFrame(tick);
 }
 
 const createBalls = () => {
@@ -62,23 +64,30 @@ const createBalls = () => {
 </script>
 
 <template>
-  <canvas class="canvas-container" ref="canvasRef" id="mainCanvas"></canvas>
+  <div class="canvas-container">
+    <canvas class=""
+            ref="canvasRef"
+            id="mainCanvas"
+            @mouseout="resetOffsets"
+            @mousemove="getOffsets"></canvas>
+  </div>
 </template>
 
 <style scoped>
 .canvas-container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
+  padding: 0 1.5rem;
   height: 100%;
   max-height: 680px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
   margin: 3rem auto;
   overflow: hidden;
   position: relative;
 }
 
 #mainCanvas {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
   display: block;
   width: 100%;
   height: 100%;

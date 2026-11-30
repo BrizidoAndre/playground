@@ -2,6 +2,10 @@
 import {ref} from "vue";
 
 const side = ref(false);
+
+const changeRoute = () => {
+  side.value = false;
+}
 </script>
 
 <template>
@@ -9,7 +13,7 @@ const side = ref(false);
   <header class="navbar">
     <div class="nav-container">
       <!-- Brand Logo -->
-      <a href="#" class="nav-brand" aria-label="Playground Home">
+      <router-link to="/" class="nav-brand" aria-label="Playground Home">
                 <span class="brand-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -19,7 +23,7 @@ const side = ref(false);
                     </svg>
                 </span>
         <span>PlayGround</span>
-      </a>
+      </router-link>
 
       <!-- Mobile Hamburger Button -->
       <button id="navToggle"
@@ -38,10 +42,9 @@ const side = ref(false);
            :class="side && 'is-open'"
            class="nav-menu">
         <ul class="nav-links">
-          <li><a href="#features" class="nav-link">Features</a></li>
-          <li><a href="#solutions" class="nav-link">Solutions</a></li>
-          <li><a href="#pricing" class="nav-link">Pricing</a></li>
-          <li><a href="#docs" class="nav-link">Docs</a></li>
+          <li>
+            <router-link @click="changeRoute" to="/" class="nav-link">Projects</router-link>
+          </li>
         </ul>
         <a href="https://andre-basilio.netlify.app/"
            class="nav-cta"
