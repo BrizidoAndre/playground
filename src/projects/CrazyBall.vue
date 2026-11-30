@@ -1,6 +1,7 @@
 <script setup>
 import {onMounted, useTemplateRef} from "vue";
 import {Ball} from "@/helpers/Ball.js";
+import {useRoute} from "vue-router";
 
 let canvasRef = useTemplateRef('canvasRef')
 let ctx;
@@ -61,10 +62,14 @@ const createBalls = () => {
     balls.push(new Ball(canvasWidth, canvasHeight));
   }
 }
+const route = useRoute();
 </script>
 
 <template>
+
   <div class="canvas-container">
+    <h1>{{ route.name }}</h1>
+    <p>Pass the mouse to see the balls increasing its size!</p>
     <canvas class=""
             ref="canvasRef"
             id="mainCanvas"
