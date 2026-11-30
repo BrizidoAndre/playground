@@ -1,0 +1,42 @@
+/* ==========================================================================
+          1. CSS Variables & Design Tokens (Dark Theme)
+          ========================================================================== */
+:root {
+    --bg-page: #0b0d12;
+    --bg-nav: rgba(18, 21, 28, 0.85);
+    --bg-nav-mobile: #12151c;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --accent-color: #6366f1;
+    --accent-hover: #4f46e5;
+    --nav-height: 70px;
+    --transition-speed: 0.3s;
+    --radius-md: 8px;
+}
+
+/* ==========================================================================
+   2. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
