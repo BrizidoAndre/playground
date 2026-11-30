@@ -47,7 +47,7 @@ const changeRoute = () => {
           </li>
         </ul>
         <a href="https://andre-basilio.netlify.app/"
-           class="nav-cta"
+           class="btn-primary"
            target="_blank"
            rel="noopener noreferrer"
         >My Portfolio</a>
@@ -157,19 +157,6 @@ const changeRoute = () => {
 .nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
-}
-
-/* Primary Action Button */
-.nav-cta {
-  background-color: var(--accent-color);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 500;
-  padding: 0.55rem 1.15rem;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: background-color 0.2s ease, transform 0.15s ease;
-  cursor: pointer;
 }
 
 .nav-cta:hover {
