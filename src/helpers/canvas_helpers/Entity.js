@@ -29,4 +29,8 @@ export class Entity {
     get middleX() {
         return this.x + (this.width / 2);
     }
+
+    get isCoordinatesInMiddle() {
+        return false;
+    }
 }

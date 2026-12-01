@@ -1,9 +1,10 @@
 <script setup>
 import {onMounted, useTemplateRef} from "vue";
-import {Ball} from "@/helpers/Ball.js";
+import {Ball} from "@/helpers/canvas_helpers/Ball.js";
 import {useRoute} from "vue-router";
 
 let canvasRef = useTemplateRef('canvasRef')
+let containerRef = useTemplateRef('containerRef');
 let ctx;
 let canvasWidth;
 let canvasHeight;
@@ -23,9 +24,11 @@ onMounted(() => {
   window.addEventListener('resize', resize)
 })
 const startBalls = () => {
-  let bounding = canvasRef.value.getBoundingClientRect();
-  canvasRef.value.width = bounding.width;
-  canvasRef.value.height = bounding.height;
+  let bounding = containerRef.value.getBoundingClientRect();
+  let pixelRatio = window.devicePixelRatio;
+  canvasRef.value.width = bounding.width * pixelRatio;
+  canvasRef.value.height = bounding.height * pixelRatio;
+  ctx.scale(pixelRatio, pixelRatio)
   canvasWidth = bounding.width;
   canvasHeight = bounding.height;
   createBalls();
@@ -66,28 +69,22 @@ const route = useRoute();
 </script>
 
 <template>
-
-  <div class="canvas-container">
+  <div class="container">
     <h1>{{ route.name }}</h1>
     <p>Pass the mouse to see the balls increasing its size!</p>
-    <canvas class=""
-            ref="canvasRef"
-            id="mainCanvas"
-            @mouseout="resetOffsets"
-            @mousemove="getOffsets"></canvas>
+    <div class="canvas-container" ref="containerRef">
+      <canvas
+          ref="canvasRef"
+          id="mainCanvas"
+          @mouseout="resetOffsets"
+          @mousemove="getOffsets"></canvas>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.canvas-container {
-  width: 100%;
-  max-width: 1200px;
-  padding: 0 1.5rem;
-  height: 100%;
-  max-height: 680px;
-  margin: 3rem auto;
-  overflow: hidden;
-  position: relative;
+.container {
+  margin-top: 2rem;
 }
 
 #mainCanvas {

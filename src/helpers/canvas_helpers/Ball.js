@@ -1,6 +1,6 @@
 //  define constants in this
 import {getRandomIntInclusive} from "@/helpers/utils.js";
-import {Entity} from "@/helpers/Entity.js";
+import {Entity} from "@/helpers/canvas_helpers/Entity.js";
 
 export class Ball extends Entity {
     static BALL_MAX_SIZE = 5;
@@ -28,6 +28,10 @@ export class Ball extends Entity {
         this.color = Ball.colors[getRandomIntInclusive(0, Ball.colors.length - 1)]
     }
 
+    get isCoordinatesInMiddle() {
+        return true;
+    }
+
     get size() {
         return this.width;
     }
@@ -37,20 +41,27 @@ export class Ball extends Entity {
         this.height = value;
     }
 
+    get left() {
+        return this.x - this.width;
+    }
+
+    get top() {
+        return this.y - this.height;
+    }
 
     checkHit(right, bottom) {
         if (this.right >= right) {
             this.x = right - this.size;
             this.xVelocity *= -1;
         } else if (this.left <= 0) {
-            this.x = 0;
+            this.x = 0 + this.width;
             this.xVelocity *= -1;
         }
         if (this.bottom >= bottom) {
             this.yVelocity *= -1;
             this.y = bottom - this.size;
         } else if (this.top <= 0) {
-            this.y = 0;
+            this.y = 0 + this.height;
             this.yVelocity *= -1;
         }
     }
