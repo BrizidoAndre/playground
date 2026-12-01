@@ -26,3 +26,7 @@ export const projects = [
         component: () => import('@/projects/SongColider.vue'),
     },
 ]
+
+export const sleep = (milliseconds) => new Promise((resolve, reject) => {
+    setTimeout(resolve, milliseconds);
+})
