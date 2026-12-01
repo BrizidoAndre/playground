@@ -27,6 +27,4 @@ export const projects = [
     },
 ]
 
-export const sleep = (milliseconds) => new Promise((resolve, reject) => {
-    setTimeout(resolve, milliseconds);
-})
+export const sleep = (milliseconds) => new Promise(resolve => setTimeout(resolve, milliseconds));
