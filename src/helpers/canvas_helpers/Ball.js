@@ -49,6 +49,7 @@ export class Ball extends Entity {
         return this.y - this.height;
     }
 
+
     checkHit(right, bottom) {
         if (this.right >= right) {
             this.x = right - this.size;
@@ -74,9 +75,9 @@ export class Ball extends Entity {
         let difY = Math.abs(pointY - this.middleY)
         let totalDist = Math.hypot(difX, difY);
         if (totalDist < Ball.DISTANCE_TO_INCREASE_SIZE) {
-            this.width = Math.min(Ball.MAX_INCREASE_CLOSE_SIZE, this.width + Ball.CHANGE_SIZE_VELOCITY);
+            this.size = Math.min(Ball.MAX_INCREASE_CLOSE_SIZE, this.width + Ball.CHANGE_SIZE_VELOCITY);
         } else {
-            this.width = Math.max(this.originalSize, this.width - Ball.CHANGE_SIZE_VELOCITY);
+            this.size = Math.max(this.originalSize, this.width - Ball.CHANGE_SIZE_VELOCITY);
         }
     }
 }
