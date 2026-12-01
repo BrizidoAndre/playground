@@ -1,13 +1,23 @@
 <script setup>
-defineProps(['image', 'alt', 'title', 'description', 'badge', 'id', 'slug'])
+defineProps({
+  image: {type: String, required: true,},
+  alt: {type: String, default: '',},
+  title: {type: String, required: true,},
+  description: {type: String, default: '',},
+  badge: {type: String, default: '',},
+  slug: {type: String, required: true,},
+  id: {required: false,},
+  component: {required: false,},
+})
 </script>
 
 <template>
-  <router-link :to="'projects/' + slug" class="card">
+  <router-link :to="`/projects/${slug}`" class="card">
     <div class="card__thumbnail">
       <img
           :src="image"
           :alt="alt"
+          loading="lazy"
       />
       <span class="card__badge" v-if="badge">{{ badge }}</span>
     </div>
@@ -24,7 +34,6 @@ defineProps(['image', 'alt', 'title', 'description', 'badge', 'id', 'slug'])
 
 .card {
   width: 100%;
-  max-width: 340px;
   background-color: var(--bg-nav-mobile);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
