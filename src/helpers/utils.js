@@ -1,4 +1,5 @@
 import crazy from '@/images/projects/crazy-balls.png'
+import placeholder from '@/images/projects/crazy-balls.png'
 import CrazyBall from "@/projects/CrazyBall.vue";
 
 export function getRandomIntInclusive(min, max) {
@@ -15,5 +16,13 @@ export const projects = [
         description: 'Pass the mouse to see them increase in size!',
         slug: 'crazy-balls',
         component: () => import('@/projects/CrazyBall.vue'),
-    }
+    },
+    {
+        id: 2,
+        image: placeholder,
+        title: 'Song colider',
+        description: 'See the ball create a song!',
+        slug: 'song-colider',
+        component: () => import('@/projects/SongColider.vue'),
+    },
 ]

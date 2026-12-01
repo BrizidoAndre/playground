@@ -36,7 +36,7 @@ const resize = (ev) => {
   startBalls();
 }
 let balls = [];
-const ballsCount = 800;
+const ballsCount = 4000;
 let requestAnimationId;
 
 const tick = () => {

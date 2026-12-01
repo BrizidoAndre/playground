@@ -1,15 +1,16 @@
 //  define constants in this
 import {getRandomIntInclusive} from "@/helpers/utils.js";
+import {Entity} from "@/helpers/Entity.js";
 
-export class Ball {
+export class Ball extends Entity {
     static BALL_MAX_SIZE = 5;
     static BALL_MIN_SIZE = 2;
     static MAX_VELOCITY = 15;
     static MIN_VELOCITY = 5;
-    static MAX_INCREASE_CLOSE_SIZE = 30;
-    static DISTANCE_TO_INCREASE_SIZE = 60;
+    static MAX_INCREASE_CLOSE_SIZE = 15;
+    static DISTANCE_TO_INCREASE_SIZE = 50;
     static CHANGE_SIZE_VELOCITY = 3;
-    static VELOCITY_MULTIPLIER = .2
+    static VELOCITY_MULTIPLIER = .2;
     static colors = [
         '#6F18B8',
         '#18B8AF',
@@ -19,59 +20,52 @@ export class Ball {
     ]
 
     constructor(maxXPosition, maxYPosition) {
+        const size = getRandomIntInclusive(Ball.BALL_MIN_SIZE, Ball.BALL_MAX_SIZE);
+        super(getRandomIntInclusive(size, maxXPosition - size), getRandomIntInclusive(size, maxYPosition - size), size, size);
+        this.originalSize = size;
         this.xVelocity = getRandomIntInclusive(Ball.MIN_VELOCITY, Ball.MAX_VELOCITY) * (Math.random() > .5 ? Ball.VELOCITY_MULTIPLIER : -Ball.VELOCITY_MULTIPLIER);
         this.yVelocity = getRandomIntInclusive(Ball.MIN_VELOCITY, Ball.MAX_VELOCITY) * (Math.random() > .5 ? Ball.VELOCITY_MULTIPLIER : -Ball.VELOCITY_MULTIPLIER);
-        this.size = getRandomIntInclusive(Ball.BALL_MIN_SIZE, Ball.BALL_MAX_SIZE);
-        this.originalSize = this.size;
-        this.x = getRandomIntInclusive(this.size, maxXPosition - this.size);
-        this.y = getRandomIntInclusive(this.size, maxYPosition - this.size);
         this.color = Ball.colors[getRandomIntInclusive(0, Ball.colors.length - 1)]
     }
 
-    get top() {
-        return this.y;
+    get size() {
+        return this.width;
     }
 
-    get bottom() {
-        return this.y + this.size;
+    set size(value) {
+        this.width = value;
+        this.height = value;
     }
 
-    get left() {
-        return this.x;
-    }
-
-    get right() {
-        return this.x + this.size;
-    }
-
-    get middleY() {
-        return this.y + (this.size / 2);
-    }
-
-    get middleX() {
-        return this.x + (this.size / 2);
-    }
 
     checkHit(right, bottom) {
-        if (this.right >= right || this.left <= 0) {
+        if (this.right >= right) {
+            this.x = right - this.size;
+            this.xVelocity *= -1;
+        } else if (this.left <= 0) {
+            this.x = 0;
             this.xVelocity *= -1;
         }
-        if (this.top <= 0 || this.bottom >= bottom) {
+        if (this.bottom >= bottom) {
+            this.yVelocity *= -1;
+            this.y = bottom - this.size;
+        } else if (this.top <= 0) {
+            this.y = 0;
             this.yVelocity *= -1;
         }
     }
 
     getDistanceFromPoint(pointX, pointY) {
-        if (!pointX || !pointY) {
+        if (pointX === null || pointY === null) {
             return;
         }
         let difX = Math.abs(pointX - this.middleX)
         let difY = Math.abs(pointY - this.middleY)
-        let totalDist = difX + difY;
+        let totalDist = Math.hypot(difX, difY);
         if (totalDist < Ball.DISTANCE_TO_INCREASE_SIZE) {
-            this.size = Math.min(Ball.MAX_INCREASE_CLOSE_SIZE, this.size + Ball.CHANGE_SIZE_VELOCITY);
+            this.width = Math.min(Ball.MAX_INCREASE_CLOSE_SIZE, this.width + Ball.CHANGE_SIZE_VELOCITY);
         } else {
-            this.size = Math.max(this.originalSize, this.size - Ball.CHANGE_SIZE_VELOCITY);
+            this.width = Math.max(this.originalSize, this.width - Ball.CHANGE_SIZE_VELOCITY);
         }
     }
 }

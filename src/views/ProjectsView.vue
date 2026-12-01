@@ -5,14 +5,15 @@ import {projects} from "@/helpers/utils.js";
 
 <template>
   <div class="projects-grid">
-    <card-project v-for="project in projects" v-bind="project" :key="project.id"/>
+    <CardProject v-for="project in projects" v-bind="project" :key="project.id"/>
   </div>
 </template>
 
 <style scoped>
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
