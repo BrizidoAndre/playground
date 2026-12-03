@@ -27,6 +27,18 @@
     cursor: pointer;
 }
 
+.btn-secondary {
+    background: none;
+    font-size: 0.875rem;
+    font-weight: bolder;
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--text-primary);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+}
+
 /*canvas container*/
 .canvas-container {
     height: 100%;
