@@ -87,7 +87,7 @@ const createBall = (ev) => {
 
 <template>
   <div class="container">
-    <h1>Song Colider</h1>
+    <h1>Song Collider</h1>
     <p>Click the canvas to see the balls creating a tune (not necessarily pleasant)</p>
     <div class="canvas-container" ref="containerRef">
       <canvas

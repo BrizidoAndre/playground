@@ -1,4 +1,5 @@
 import crazy from '@/images/projects/crazy-balls.png'
+import collider from '@/images/projects/song-colider.png'
 import placeholder from '@/images/projects/crazy-balls.png'
 import note0 from "@/audios/448565__tedagame__b0.ogg"
 import note1 from "@/audios/448564__tedagame__b1.ogg"
@@ -26,10 +27,10 @@ export const projects = [
     },
     {
         id: 2,
-        image: placeholder,
-        title: 'Song colider',
+        image: collider,
+        title: 'Song collider',
         description: 'See the ball create a song!',
-        slug: 'song-colider',
+        slug: 'song-collider',
         component: () => import('@/projects/SongColider.vue'),
     },
 ]
