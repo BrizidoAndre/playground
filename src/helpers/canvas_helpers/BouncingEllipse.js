@@ -57,7 +57,13 @@ export class BouncingEllipse extends Entity {
     }
 
     get sound() {
-        return cache[this.getCategory(this.size)];
+        let audio = new Audio(cache[this.getCategory()]);
+        audio.addEventListener('ended', () => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.src = '';
+        })
+        return audio;
     }
 
     getCategory(size = this.size) {

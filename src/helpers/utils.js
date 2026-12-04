@@ -47,8 +47,4 @@ const notes = [
     note6,
     note7,
 ].reverse();
-export const cache = notes.map(n => {
-    let audio = new Audio(n)
-    audio.playbackRate = 1;
-    return audio;
-})
+export const cache = notes;
